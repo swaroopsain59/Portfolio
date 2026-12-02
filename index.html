@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Swaroop Sain — Full-Stack Developer &amp; Problem Solver</title>
+  <meta name="description" content="Responsive personal portfolio of Swaroop Sain — Computer Science undergraduate at JECRC University building scalable full-stack web applications with Java, Node.js, Express.js, Supabase, and Generative AI." />
+
+  <!-- Google Fonts: Inter, Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: {
+              950: '#070b12',
+              900: '#0a0f18',
+              850: '#0d1421',
+              800: '#111827',
+            },
+            emerald: {
+              450: '#10b981',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Custom CSS Variables & Design Tokens matching Exp 1 (exp1.css) */
+    :root {
+      --bg-obsidian: #0a0f18;
+      --bg-panel: rgba(15, 23, 42, 0.78);
+      --bg-panel-solid: #0f172a;
+      --border-subtle: rgba(148, 163, 184, 0.14);
+      --border-emerald: rgba(16, 185, 129, 0.38);
+      --emerald: #10b981;
+      --emerald-glow: rgba(16, 185, 129, 0.14);
+      --sidebar-expanded: 260px;
+      --sidebar-collapsed: 76px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg-obsidian);
+      color: #f1f5f9;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+      margin: 0;
+    }
+
+    /* Dot-grid background canvas with subtle radial emerald ambient glow */
+    .dot-grid-canvas {
+      background-color: var(--bg-obsidian);
+      background-image:
+        radial-gradient(circle at 62% 18%, rgba(16, 185, 129, 0.13) 0%, rgba(16, 185, 129, 0.03) 34%, transparent 65%),
+        radial-gradient(circle at 22% 78%, rgba(56, 189, 248, 0.05) 0%, transparent 50%),
+        radial-gradient(rgba(148, 163, 184, 0.16) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 24px 24px;
+      background-attachment: fixed;
+    }
+
+    /* Crisp dark slate panels */
+    .slate-panel {
+      background: var(--bg-panel);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .slate-panel-hover:hover {
+      border-color: var(--border-emerald);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px -12px rgba(0, 0, 0, 0.65), 0 0 24px -6px rgba(16, 185, 129, 0.15);
+    }
+
+    /* Sidebar width & responsive transitions */
+    @media (min-width: 768px) {
+      #sidebar {
+        width: var(--sidebar-expanded);
+        transition: width 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      body.sidebar-collapsed #sidebar {
+        width: var(--sidebar-collapsed);
+      }
+      #main-wrapper {
+        margin-left: var(--sidebar-expanded);
+        transition: margin-left 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      body.sidebar-collapsed #main-wrapper {
+        margin-left: var(--sidebar-collapsed);
+      }
+      body.sidebar-collapsed .sidebar-label,
+      body.sidebar-collapsed .sidebar-meta,
+      body.sidebar-collapsed .sidebar-section-title {
+        opacity: 0;
+        width: 0;
+        overflow: hidden;
+        white-space: nowrap;
+        pointer-events: none;
+      }
+      body.sidebar-collapsed .nav-item {
+        justify-content: center;
+        padding-left: 0;
+        padding-right: 0;
+      }
+      body.sidebar-collapsed #collapse-icon {
+        transform: rotate(180deg);
+      }
+    }
+
+    /* Accessible visible focus rings for keyboard navigation */
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible,
+    select:focus-visible {
+      outline: 2px solid #10b981;
+      outline-offset: 2px;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0a0f18;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e293b;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #334155;
+    }
+  </style>
+</head>
+<body class="dot-grid-canvas antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+
+  <!-- Skip to main content link for keyboard accessibility -->
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-emerald-500 focus:text-slate-950 focus:font-semibold">
+    Skip to main content
+  </a>
+
+  <!-- Mobile Backdrop Overlay (visible only when mobile drawer is open) -->
+  <div id="mobile-backdrop" class="fixed inset-0 z-30 bg-slate-950/75 backdrop-blur-sm hidden md:hidden" aria-hidden="true"></div>
+
+  <!-- Mobile Floating Drawer Trigger (No top navbar, preserving clean viewport) -->
+  <button
+    id="mobile-menu-btn"
+    type="button"
+    aria-label="Open navigation menu"
+    aria-expanded="false"
+    aria-controls="sidebar"
+    class="fixed top-4 right-4 z-30 md:hidden flex items-center justify-center w-11 h-11 rounded-xl bg-slate-900/90 border border-slate-700/70 text-slate-100 shadow-lg hover:border-emerald-500/50 active:scale-95 transition"
+  >
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+    </svg>
+  </button>
+
+  <!-- Left Expandable / Collapsible Sidebar -->
+  <aside
+    id="sidebar"
+    aria-label="Primary Sidebar Navigation"
+    class="fixed top-0 left-0 z-40 h-screen w-[260px] -translate-x-full md:translate-x-0 transition-transform duration-200 ease-out bg-[#0b111e]/95 backdrop-blur-xl border-r border-slate-800/80 flex flex-col justify-between p-4 select-none"
+  >
+    <!-- Top Identity & Collapse Controls -->
+    <div>
+      <div class="flex items-center justify-between gap-2 pb-5 border-b border-slate-800/70">
+        <a href="#home" class="flex items-center gap-3 min-w-0 group rounded-xl p-1">
+          <div class="w-10 h-10 rounded-xl bg-emerald-500 text-slate-950 font-display font-extrabold text-sm flex items-center justify-center shrink-0 shadow-md shadow-emerald-500/20 group-hover:bg-emerald-400 transition">
+            SS
+          </div>
+          <div class="sidebar-meta transition-opacity duration-200 min-w-0">
+            <div class="font-display font-bold text-sm text-white truncate">Swaroop Sain</div>
+            <div class="font-mono text-[11px] text-slate-400 truncate">CSE • JECRC '27</div>
+          </div>
+        </a>
+
+        <!-- Desktop Collapse Rail Button -->
+        <button
+          id="sidebar-toggle-btn"
+          type="button"
+          aria-label="Toggle sidebar width"
+          aria-expanded="true"
+          title="Collapse / Expand Sidebar"
+          class="hidden md:flex items-center justify-center w-8 h-8 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800/80 transition shrink-0"
+        >
+          <svg id="collapse-icon" class="w-4 h-4 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+          </svg>
+        </button>
+
+        <!-- Mobile Close Drawer Button -->
+        <button
+          id="mobile-close-btn"
+          type="button"
+          aria-label="Close navigation menu"
+          class="md:hidden flex items-center justify-center w-8 h-8 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800/80 transition"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Navigation Links -->
+      <nav class="mt-6" aria-label="Portfolio sections">
+        <div class="sidebar-section-title px-3 mb-2.5 font-mono text-[10px] font-semibold tracking-wider uppercase text-slate-500">
+          Navigation
+        </div>
+        <ul class="space-y-1.5" id="sidebar-nav-list">
+          <li>
+            <a
+              href="#home"
+              data-nav-target="home"
+              class="nav-item active flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all bg-emerald-500 text-slate-950 font-semibold shadow-sm shadow-emerald-500/20"
+            >
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+              </svg>
+              <span class="sidebar-label">Home</span>
+            </a>
+          </li>
+          <li>
+            <a
+              href="#projects"
+              data-nav-target="projects"
+              class="nav-item flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-400 hover:text-slate-100 hover:bg-slate-800/60 transition-all"
+            >
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z" />
+              </svg>
+              <span class="sidebar-label flex items-center justify-between w-full">
+                <span>Projects</span>
+                <span class="font-mono text-[11px] opacity-75">(3)</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a
+              href="#skills"
+              data-nav-target="skills"
+              class="nav-item flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-400 hover:text-slate-100 hover:bg-slate-800/60 transition-all"
+            >
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+              </svg>
+              <span class="sidebar-label">About &amp; Skills</span>
+            </a>
+          </li>
+          <li>
+            <a
+              href="#certifications"
+              data-nav-target="certifications"
+              class="nav-item flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-400 hover:text-slate-100 hover:bg-slate-800/60 transition-all"
+            >
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
+              </svg>
+              <span class="sidebar-label">Certifications</span>
+            </a>
+          </li>
+          <li>
+            <a
+              href="#contact"
+              data-nav-target="contact"
+              class="nav-item flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-400 hover:text-slate-100 hover:bg-slate-800/60 transition-all"
+            >
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+              <span class="sidebar-label">Contact</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+
+    <!-- Sidebar Bottom Details -->
+    <div class="pt-4 border-t border-slate-800/70">
+      <div class="sidebar-meta space-y-1.5 text-xs px-1">
+        <div class="text-slate-400 flex items-center gap-1.5">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block"></span>
+          <span>Jaipur, Rajasthan, India</span>
+        </div>
+        <div>
+          <a href="mailto:swaroopsain59@gmail.com" class="text-emerald-400 hover:text-emerald-300 font-mono text-[11px] break-all transition">
+            swaroopsain59@gmail.com
+          </a>
+        </div>
+        <div>
+          <a href="https://github.com/swaroopsain59" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-white font-mono text-[11px] transition">
+            github.com/swaroopsain59
+          </a>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content Area -->
+  <div id="main-wrapper" class="min-h-screen flex flex-col">
+    <main id="main-content" class="flex-1 w-full max-w-6xl mx-auto px-5 sm:px-8 lg:px-12 py-10 sm:py-14 space-y-16">
+
+      <!-- 1. HERO & DEVELOPER SNAPSHOT SECTION -->
+      <section id="home" aria-labelledby="hero-heading" class="pt-2">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          <!-- Left Hero Intro -->
+          <div class="lg:col-span-7 space-y-5">
+            <!-- Availability Pill -->
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500 text-slate-950 font-mono text-xs font-semibold shadow-md shadow-emerald-500/20">
+              <span class="w-2 h-2 rounded-full bg-slate-950 animate-pulse"></span>
+              <span>Open to SDE &amp; Full-Stack Internships</span>
+            </div>
+
+            <!-- Single H1 per page -->
+            <h1 id="hero-heading" class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl tracking-tight text-white leading-[1.1]">
+              Swaroop Sain<span class="text-emerald-400"> .</span>
+            </h1>
+
+            <!-- Role Subtitle -->
+            <p class="font-display font-semibold text-lg sm:text-xl text-emerald-400">
+              Full-Stack Developer &amp; Problem Solver <span class="text-slate-500 mx-1">|</span> B.Tech CSE (CGPA 7.99)
+            </p>
+
+            <!-- Bio -->
+            <p class="text-slate-300 text-base sm:text-[17px] leading-relaxed max-w-2xl">
+              Computer Science undergraduate at <span class="text-white font-medium">JECRC University</span> building scalable full-stack web applications with <span class="text-slate-100">Java</span>, <span class="text-slate-100">Node.js</span>, <span class="text-slate-100">Express.js</span>, <span class="text-slate-100">Supabase</span>, and <span class="text-emerald-300">Generative AI</span>.
+            </p>
+
+            <!-- Primary CTA Buttons -->
+            <div class="flex flex-wrap items-center gap-3.5 pt-2">
+              <a
+                href="#projects"
+                class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-sm shadow-lg shadow-emerald-500/20 transition active:scale-[0.98]"
+              >
+                <span>Explore Projects</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+              <a
+                href="#contact"
+                class="inline-flex items-center justify-center px-6 py-3 rounded-xl bg-slate-800/80 hover:bg-slate-800 text-slate-100 border border-slate-700/80 hover:border-slate-600 font-semibold text-sm transition active:scale-[0.98]"
+              >
+                Get in Touch
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Developer Snapshot Card -->
+          <div class="lg:col-span-5">
+            <div class="slate-panel p-6 sm:p-7 shadow-2xl">
+              <div class="flex items-center justify-between mb-5">
+                <h2 class="font-mono text-xs font-semibold tracking-widest uppercase text-emerald-400">
+                  Developer Snapshot
+                </h2>
+                <span class="flex gap-1.5" aria-hidden="true">
+                  <span class="w-2.5 h-2.5 rounded-full bg-slate-700"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-slate-700"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-500/70"></span>
+                </span>
+              </div>
+
+              <dl class="space-y-3.5 text-sm">
+                <div class="grid grid-cols-3 gap-2 pb-2.5 border-b border-slate-800/70">
+                  <dt class="text-slate-400 font-medium">University:</dt>
+                  <dd class="col-span-2 text-slate-100 font-semibold">JECRC University, Jaipur</dd>
+                </div>
+                <div class="grid grid-cols-3 gap-2 pb-2.5 border-b border-slate-800/70">
+                  <dt class="text-slate-400 font-medium">Degree:</dt>
+                  <dd class="col-span-2 text-slate-100 font-semibold">B.Tech CSE (2023 – 2027)</dd>
+                </div>
+                <div class="grid grid-cols-3 gap-2 pb-2.5 border-b border-slate-800/70">
+                  <dt class="text-slate-400 font-medium">Core Stack:</dt>
+                  <dd class="col-span-2 text-slate-100 font-medium">Java, JS, Node.js, Express, SQL</dd>
+                </div>
+                <div class="grid grid-cols-3 gap-2 pb-2.5 border-b border-slate-800/70">
+                  <dt class="text-slate-400 font-medium">Cloud &amp; AI:</dt>
+                  <dd class="col-span-2 text-slate-100 font-medium">GCP, AWS, Supabase, Gemini API</dd>
+                </div>
+                <div class="grid grid-cols-3 gap-2">
+                  <dt class="text-slate-400 font-medium">Certs:</dt>
+                  <dd class="col-span-2 text-emerald-300 font-medium">JNCIA-Junos, Google Cloud, IBM AI</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. FEATURED PROJECTS SECTION -->
+      <section id="projects" aria-labelledby="projects-heading" class="space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <h2 id="projects-heading" class="font-mono text-xs font-semibold tracking-widest uppercase text-slate-400">
+              Featured Projects
+            </h2>
+            <p class="font-display font-bold text-2xl sm:text-3xl text-white mt-1">
+              Selected Full-Stack &amp; AI Builds
+            </p>
+          </div>
+          <p class="text-xs font-mono text-slate-400">Click any project card for architecture details</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Project Card 1: Kharcha -->
+          <article
+            data-project-id="kharcha"
+            tabindex="0"
+            role="button"
+            aria-label="View details for Kharcha AI Finance Manager"
+            class="project-card slate-panel slate-panel-hover p-6 flex flex-col justify-between cursor-pointer group"
+          >
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="w-10 h-1.5 rounded-full bg-emerald-400"></span>
+                <span class="font-mono text-xs text-slate-400">May 2026</span>
+              </div>
+              <h3 class="font-display font-bold text-lg text-white group-hover:text-emerald-400 transition">
+                Kharcha — AI Finance Manager
+              </h3>
+              <p class="text-slate-400 text-sm leading-relaxed mt-2.5">
+                Personal finance tracker with category analytics, Google OAuth &amp; Gemini AI insights.
+              </p>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-slate-800/70 space-y-3">
+              <div class="flex flex-wrap gap-2">
+                <span class="px-2.5 py-1 rounded-lg bg-slate-800/90 border border-slate-700/70 font-mono text-xs text-slate-300">HTML/CSS/JS</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-800/90 border border-slate-700/70 font-mono text-xs text-slate-300">Supabase</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-800/90 border border-slate-700/70 font-mono text-xs text-emerald-300">Gemini AI</span>
+              </div>
+              <div class="flex items-center justify-between text-xs pt-1">
+                <a
+                  href="https://kharcha-finance.netlify.app/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onclick="event.stopPropagation()"
+                  class="inline-flex items-center gap-1 text-emerald-400 hover:text-emerald-300 font-mono font-medium"
+                >
+                  <span>Live Demo</span>
+                  <span aria-hidden="true">&#8599;</span>
+                </a>
+                <span class="text-slate-500 group-hover:text-slate-300 font-mono transition">Details &rarr;</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project Card 2: Smart School ERP System -->
+          <article
+            data-project-id="erp"
+            tabindex="0"
+            role="button"
+            aria-label="View details for Smart School ERP System"
+            class="project-card slate-panel slate-panel-hover p-6 flex flex-col justify-between cursor-pointer group"
+          >
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="w-10 h-1.5 rounded-full bg-indigo-400"></span>
+                <span class="font-mono text-xs text-slate-400">Mar 2026</span>
+              </div>
+              <h3 class="font-display font-bold text-lg text-white group-hover:text-emerald-400 transition">
+                Smart School ERP System
+              </h3>
+              <p class="text-slate-400 text-sm leading-relaxed mt-2.5">
+                Full-stack ERP with Admin/Teacher/Student RBAC, attendance, fees &amp; results.
+              </p>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-slate-800/70 space-y-3">
+              <div class="flex flex-wrap gap-2">
+                <span class="px-2.5 py-1 rounded-lg bg-slate-800/90 border border-slate-700/70 font-mono text-xs text-slate-300">Node.js</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-800/90 border border-slate-700/70 font-mono text-xs text-slate-300">Express.js</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-800/90 border border-slate-700/70 font-mono text-xs text-slate-300">MySQL</span>
+              </div>
+              <div class="flex items-center justify-between text-xs pt-1">
+                <span class="text-slate-500 font-mono">Role-Based Access</span>
+                <span class="text-slate-500 group-hover:text-slate-300 font-mono transition">Details &rarr;</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project Card 3: OrderEZ QR Food Ordering -->
+          <article
+            data-project-id="orderez"
+            tabindex="0"
+            role="button"
+            aria-label="View details for OrderEZ QR Food Ordering"
+            class="project-card slate-panel slate-panel-hover p-6 flex flex-col justify-between cursor-pointer group"
+          >
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="w-10 h-1.5 rounded-full bg-amber-400"></span>
+                <span class="font-mono text-xs text-slate-400">Oct 2025</span>
+              </div>
+              <h3 class="font-display font-bold text-lg text-white group-hover:text-emerald-400 transition">
+                OrderEZ QR Food Ordering
+              </h3>
+              <p class="text-slate-400 text-sm leading-relaxed mt-2.5">
+                QR-enabled digital restaurant menu and real-time order workflow platform.
+              </p>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-slate-800/70 space-y-3">
+              <div class="flex flex-wrap gap-2">
+                <span class="px-2.5 py-1 rounded-lg bg-slate-800/90 border border-slate-700/70 font-mono text-xs text-slate-300">Java</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-800/90 border border-slate-700/70 font-mono text-xs text-slate-300">MySQL</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-800/90 border border-slate-700/70 font-mono text-xs text-slate-300">JavaScript</span>
+              </div>
+              <div class="flex items-center justify-between text-xs pt-1">
+                <span class="text-slate-500 font-mono">QR Table Workflow</span>
+                <span class="text-slate-500 group-hover:text-slate-300 font-mono transition">Details &rarr;</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 3. ABOUT, SKILLS & CERTIFICATIONS SECTION -->
+      <section id="skills" aria-labelledby="skills-heading" class="space-y-8">
+        <!-- Technical Skills Panel with Interactive Filter -->
+        <div class="slate-panel p-6 sm:p-8 space-y-5">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <h2 id="skills-heading" class="font-mono text-xs font-semibold tracking-widest uppercase text-emerald-400">
+                About &amp; Technical Skills
+              </h2>
+              <p class="text-slate-300 text-sm mt-1">
+                Focused on clean backend architecture, relational &amp; cloud databases, and practical Generative AI integration.
+              </p>
+            </div>
+
+            <!-- Category Filter Buttons -->
+            <div role="tablist" aria-label="Filter skills by category" class="flex flex-wrap gap-1.5">
+              <button type="button" data-skill-filter="all" class="skill-filter-btn active px-3 py-1.5 rounded-lg font-mono text-xs font-medium bg-emerald-500 text-slate-950 transition">
+                All
+              </button>
+              <button type="button" data-skill-filter="languages" class="skill-filter-btn px-3 py-1.5 rounded-lg font-mono text-xs font-medium bg-slate-800/80 text-slate-300 hover:text-white border border-slate-700/70 transition">
+                Languages
+              </button>
+              <button type="button" data-skill-filter="backend" class="skill-filter-btn px-3 py-1.5 rounded-lg font-mono text-xs font-medium bg-slate-800/80 text-slate-300 hover:text-white border border-slate-700/70 transition">
+                Backend &amp; DB
+              </button>
+              <button type="button" data-skill-filter="cloud-ai" class="skill-filter-btn px-3 py-1.5 rounded-lg font-mono text-xs font-medium bg-slate-800/80 text-slate-300 hover:text-white border border-slate-700/70 transition">
+                Cloud, DevOps &amp; AI
+              </button>
+            </div>
+          </div>
+
+          <!-- Skill Pills Container -->
+          <div id="skills-grid" class="flex flex-wrap gap-2.5 pt-1">
+            <span data-category="languages" class="skill-pill px-3.5 py-2 rounded-xl bg-slate-900/90 border border-slate-700/70 text-slate-100 text-sm font-medium">Java</span>
+            <span data-category="languages" class="skill-pill px-3.5 py-2 rounded-xl bg-slate-900/90 border border-slate-700/70 text-slate-100 text-sm font-medium">C/C++</span>
+            <span data-category="languages" class="skill-pill px-3.5 py-2 rounded-xl bg-slate-900/90 border border-slate-700/70 text-slate-100 text-sm font-medium">JavaScript</span>
+            <span data-category="languages" class="skill-pill px-3.5 py-2 rounded-xl bg-slate-900/90 border border-slate-700/70 text-slate-100 text-sm font-medium">HTML5</span>
+            <span data-category="languages" class="skill-pill px-3.5 py-2 rounded-xl bg-slate-900/90 border border-slate-700/70 text-slate-100 text-sm font-medium">CSS3</span>
+            <span data-category="backend" class="skill-pill px-3.5 py-2 rounded-xl bg-slate-900/90 border border-slate-700/70 text-slate-100 text-sm font-medium">SQL</span>
+            <span data-category="backend" class="skill-pill px-3.5 py-2 rounded-xl bg-slate-900/90 border border-slate-700/70 text-slate-100 text-sm font-medium">Node.js</span>
+            <span data-category="backend" class="skill-pill px-3.5 py-2 rounded-xl bg-slate-900/90 border border-slate-700/70 text-slate-100 text-sm font-medium">Express.js</span>
+            <span data-category="backend" class="skill-pill px-3.5 py-2 rounded-xl bg-slate-900/90 border border-slate-700/70 text-slate-100 text-sm font-medium">REST APIs</span>
+            <span data-category="cloud-ai" class="skill-pill px-3.5 py-2 rounded-xl bg-slate-900/90 border border-slate-700/70 text-slate-100 text-sm font-medium">Git/GitHub</span>
+            <span data-category="cloud-ai" class="skill-pill px-3.5 py-2 rounded-xl bg-slate-900/90 border border-slate-700/70 text-slate-100 text-sm font-medium">Postman</span>
+            <span data-category="cloud-ai" class="skill-pill px-3.5 py-2 rounded-xl bg-slate-900/90 border border-slate-700/70 text-slate-100 text-sm font-medium">GCP</span>
+            <span data-category="cloud-ai" class="skill-pill px-3.5 py-2 rounded-xl bg-slate-900/90 border border-emerald-500/30 text-emerald-300 text-sm font-medium">JNCIA-Junos</span>
+            <span data-category="cloud-ai" class="skill-pill px-3.5 py-2 rounded-xl bg-slate-900/90 border border-emerald-500/30 text-emerald-300 text-sm font-medium">IBM AI</span>
+          </div>
+        </div>
+
+        <!-- Dedicated Certifications Subsection -->
+        <div id="certifications" class="space-y-4">
+          <h3 class="font-mono text-xs font-semibold tracking-widest uppercase text-slate-400">
+            Verified Certifications
+          </h3>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="slate-panel p-5 flex items-start gap-4">
+              <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center shrink-0 font-mono font-bold text-xs">
+                JN
+              </div>
+              <div>
+                <h4 class="font-display font-bold text-white text-sm">JNCIA-Junos</h4>
+                <p class="text-slate-400 text-xs mt-1">Juniper Networks Certified Associate — Networking &amp; Routing</p>
+              </div>
+            </div>
+
+            <div class="slate-panel p-5 flex items-start gap-4">
+              <div class="w-10 h-10 rounded-xl bg-sky-500/15 border border-sky-500/30 text-sky-400 flex items-center justify-center shrink-0 font-mono font-bold text-xs">
+                GCP
+              </div>
+              <div>
+                <h4 class="font-display font-bold text-white text-sm">Google Cloud</h4>
+                <p class="text-slate-400 text-xs mt-1">Cloud Infrastructure, Compute &amp; Deployment Fundamentals</p>
+              </div>
+            </div>
+
+            <div class="slate-panel p-5 flex items-start gap-4">
+              <div class="w-10 h-10 rounded-xl bg-indigo-500/15 border border-indigo-500/30 text-indigo-400 flex items-center justify-center shrink-0 font-mono font-bold text-xs">
+                IBM
+              </div>
+              <div>
+                <h4 class="font-display font-bold text-white text-sm">IBM AI</h4>
+                <p class="text-slate-400 text-xs mt-1">Artificial Intelligence &amp; Generative AI Foundations</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. CONTACT SECTION -->
+      <section id="contact" aria-labelledby="contact-heading" class="space-y-6">
+        <div>
+          <h2 id="contact-heading" class="font-mono text-xs font-semibold tracking-widest uppercase text-emerald-400">
+            Contact
+          </h2>
+          <p class="font-display font-bold text-2xl sm:text-3xl text-white mt-1">
+            Let's Build Something Meaningful
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Direct Contact Info Cards -->
+          <div class="lg:col-span-5 space-y-4">
+            <div class="slate-panel p-5 flex items-center gap-4">
+              <div class="w-10 h-10 rounded-xl bg-slate-800 border border-slate-700 text-emerald-400 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+              </div>
+              <div>
+                <div class="font-mono text-[11px] uppercase text-slate-400">Location</div>
+                <div class="text-sm font-semibold text-white">Jaipur, Rajasthan, India</div>
+              </div>
+            </div>
+
+            <div class="slate-panel p-5 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-4 min-w-0">
+                <div class="w-10 h-10 rounded-xl bg-slate-800 border border-slate-700 text-emerald-400 flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                  </svg>
+                </div>
+                <div class="min-w-0">
+                  <div class="font-mono text-[11px] uppercase text-slate-400">Email</div>
+                  <a href="mailto:swaroopsain59@gmail.com" class="text-sm font-semibold text-emerald-400 hover:text-emerald-300 truncate block">
+                    swaroopsain59@gmail.com
+                  </a>
+                </div>
+              </div>
+              <button
+                id="copy-email-btn"
+                type="button"
+                aria-label="Copy email address"
+                class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-mono text-slate-200 shrink-0 transition"
+              >
+                Copy
+              </button>
+            </div>
+
+            <a
+              href="https://github.com/swaroopsain59"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="slate-panel slate-panel-hover p-5 flex items-center justify-between gap-4 block"
+            >
+              <div class="flex items-center gap-4 min-w-0">
+                <div class="w-10 h-10 rounded-xl bg-slate-800 border border-slate-700 text-emerald-400 flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+                  </svg>
+                </div>
+                <div class="min-w-0">
+                  <div class="font-mono text-[11px] uppercase text-slate-400">GitHub</div>
+                  <div class="text-sm font-semibold text-white truncate">github.com/swaroopsain59</div>
+                </div>
+              </div>
+              <span class="font-mono text-xs text-slate-400">&#8599;</span>
+            </a>
+          </div>
+
+          <!-- Validated Contact Form -->
+          <div class="lg:col-span-7">
+            <form id="contact-form" novalidate class="slate-panel p-6 sm:p-7 space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="contact-name" class="block font-mono text-xs text-slate-300 mb-1.5">Your Name *</label>
+                  <input
+                    id="contact-name"
+                    name="name"
+                    type="text"
+                    required
+                    placeholder="Ada Lovelace"
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700/80 text-sm text-white placeholder-slate-500 focus:border-emerald-500 transition"
+                  />
+                  <p id="error-name" role="alert" class="text-xs text-rose-400 mt-1 hidden"></p>
+                </div>
+
+                <div>
+                  <label for="contact-email" class="block font-mono text-xs text-slate-300 mb-1.5">Your Email *</label>
+                  <input
+                    id="contact-email"
+                    name="email"
+                    type="email"
+                    required
+                    placeholder="you@example.com"
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700/80 text-sm text-white placeholder-slate-500 focus:border-emerald-500 transition"
+                  />
+                  <p id="error-email" role="alert" class="text-xs text-rose-400 mt-1 hidden"></p>
+                </div>
+              </div>
+
+              <div>
+                <label for="contact-message" class="block font-mono text-xs text-slate-300 mb-1.5">Message *</label>
+                <textarea
+                  id="contact-message"
+                  name="message"
+                  rows="3"
+                  required
+                  placeholder="Hi Swaroop, I'd like to discuss an SDE internship opportunity..."
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700/80 text-sm text-white placeholder-slate-500 focus:border-emerald-500 transition"
+                ></textarea>
+                <p id="error-message" role="alert" class="text-xs text-rose-400 mt-1 hidden"></p>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                <button
+                  type="submit"
+                  class="inline-flex items-center justify-center px-6 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-sm shadow-md shadow-emerald-500/20 transition active:scale-[0.98]"
+                >
+                  Send Message
+                </button>
+                <span id="form-feedback" role="status" class="text-xs font-mono text-emerald-400"></span>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Subtle Footer Credit -->
+    <footer class="w-full max-w-6xl mx-auto px-5 sm:px-8 lg:px-12 py-6 border-t border-slate-800/70 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 font-mono">
+      <span>Developed by Swaroop Sain &bull; B.Tech CSE, JECRC University</span>
+      <span>HTML5 &bull; CSS3 &bull; Vanilla JS</span>
+    </footer>
+  </div>
+
+  <!-- Interactive Project Detail Modal -->
+  <div
+    id="project-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm"
+  >
+    <div class="slate-panel bg-[#0f172a] border-slate-700/80 max-w-lg w-full p-6 sm:p-7 shadow-2xl relative">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <span id="modal-date" class="font-mono text-xs text-emerald-400"></span>
+          <h3 id="modal-title" class="font-display font-bold text-xl text-white mt-1"></h3>
+        </div>
+        <button
+          id="modal-close-btn"
+          type="button"
+          aria-label="Close project details"
+          class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center transition"
+        >
+          &#10005;
+        </button>
+      </div>
+
+      <p id="modal-desc" class="text-slate-300 text-sm leading-relaxed mt-4"></p>
+
+      <div class="mt-4">
+        <div class="font-mono text-[11px] uppercase text-slate-400 mb-2">Key Highlights</div>
+        <ul id="modal-highlights" class="space-y-1.5 text-sm text-slate-300 list-disc list-inside"></ul>
+      </div>
+
+      <div id="modal-tags" class="flex flex-wrap gap-2 mt-5 pt-4 border-t border-slate-800"></div>
+
+      <div id="modal-actions" class="mt-5 flex justify-end gap-3"></div>
+    </div>
+  </div>
+
+  <!-- Vanilla JavaScript for Sidebar, Scrollspy, Filtering, Modal & Form -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Sidebar Collapse (Desktop) & Drawer Toggle (Mobile)
+      const body = document.body;
+      const sidebar = document.getElementById('sidebar');
+      const sidebarToggleBtn = document.getElementById('sidebar-toggle-btn');
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileCloseBtn = document.getElementById('mobile-close-btn');
+      const mobileBackdrop = document.getElementById('mobile-backdrop');
+
+      sidebarToggleBtn?.addEventListener('click', () => {
+        const collapsed = body.classList.toggle('sidebar-collapsed');
+        sidebarToggleBtn.setAttribute('aria-expanded', String(!collapsed));
+      });
+
+      function openMobileDrawer() {
+        sidebar.classList.remove('-translate-x-full');
+        mobileBackdrop.classList.remove('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', 'true');
+      }
+
+      function closeMobileDrawer() {
+        sidebar.classList.add('-translate-x-full');
+        mobileBackdrop.classList.add('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+      }
+
+      mobileMenuBtn?.addEventListener('click', openMobileDrawer);
+      mobileCloseBtn?.addEventListener('click', closeMobileDrawer);
+      mobileBackdrop?.addEventListener('click', closeMobileDrawer);
+
+      // Close mobile drawer when clicking any nav link
+      document.querySelectorAll('.nav-item').forEach((link) => {
+        link.addEventListener('click', () => {
+          if (window.innerWidth < 768) closeMobileDrawer();
+        });
+      });
+
+      // 2. Active Section Highlighting via IntersectionObserver
+      const navLinks = document.querySelectorAll('.nav-item');
+      const sections = ['home', 'projects', 'skills', 'certifications', 'contact']
+        .map((id) => document.getElementById(id))
+        .filter(Boolean);
+
+      function setActiveNav(targetId) {
+        navLinks.forEach((link) => {
+          const isMatch = link.getAttribute('data-nav-target') === targetId;
+          if (isMatch) {
+            link.classList.add('bg-emerald-500', 'text-slate-950', 'font-semibold', 'shadow-sm', 'shadow-emerald-500/20');
+            link.classList.remove('text-slate-400', 'hover:text-slate-100', 'hover:bg-slate-800/60');
+          } else {
+            link.classList.remove('bg-emerald-500', 'text-slate-950', 'font-semibold', 'shadow-sm', 'shadow-emerald-500/20');
+            link.classList.add('text-slate-400', 'hover:text-slate-100', 'hover:bg-slate-800/60');
+          }
+        });
+      }
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              setActiveNav(entry.target.id);
+            }
+          });
+        },
+        { rootMargin: '-25% 0px -60% 0px', threshold: 0.05 }
+      );
+      sections.forEach((sec) => observer.observe(sec));
+
+      // 3. Interactive Skill Category Filter
+      const filterButtons = document.querySelectorAll('.skill-filter-btn');
+      const skillPills = document.querySelectorAll('.skill-pill');
+
+      filterButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const selected = btn.getAttribute('data-skill-filter');
+
+          filterButtons.forEach((b) => {
+            b.classList.remove('bg-emerald-500', 'text-slate-950');
+            b.classList.add('bg-slate-800/80', 'text-slate-300', 'border', 'border-slate-700/70');
+          });
+          btn.classList.add('bg-emerald-500', 'text-slate-950');
+          btn.classList.remove('bg-slate-800/80', 'text-slate-300', 'border', 'border-slate-700/70');
+
+          skillPills.forEach((pill) => {
+            const cat = pill.getAttribute('data-category');
+            pill.style.display = selected === 'all' || cat === selected ? 'inline-flex' : 'none';
+          });
+        });
+      });
+
+      // 4. Project Detail Modal Data & Handlers
+      const projectDetails = {
+        kharcha: {
+          title: 'Kharcha — AI Finance Manager',
+          date: 'May 2026',
+          desc: 'Complete AI-enabled full-stack personal finance management web application integrating a responsive frontend, Supabase PostgreSQL backend, Google OAuth, Chart.js analytics, and Google Gemini AI insights.',
+          highlights: [
+            'Google OAuth authentication and Row-Level Security (RLS) via Supabase.',
+            'Real-time income & expense CRUD with interactive Chart.js category visualizations.',
+            'Google Gemini AI financial assistant providing personalized monthly savings advice.'
+          ],
+          tags: ['HTML5/CSS3/JS', 'Supabase', 'PostgreSQL', 'Chart.js', 'Gemini AI', 'Netlify'],
+          liveUrl: 'https://kharcha-finance.netlify.app/'
+        },
+        erp: {
+          title: 'Smart School ERP System',
+          date: 'Mar 2026',
+          desc: 'Full-stack academic management ERP engineered with strict Role-Based Access Control (RBAC) for Administrators, Teachers, and Students.',
+          highlights: [
+            'Dedicated dashboards and permissions for Admin, Teacher, and Student roles.',
+            'Normalized MySQL schema managing attendance logs, fee ledgers, and exam results.',
+            'RESTful Express.js backend with input validation and structured error responses.'
+          ],
+          tags: ['Node.js', 'Express.js', 'MySQL', 'REST APIs', 'RBAC'],
+          liveUrl: null
+        },
+        orderez: {
+          title: 'OrderEZ QR Food Ordering',
+          date: 'Oct 2025',
+          desc: 'QR-enabled digital restaurant menu and real-time kitchen order workflow platform built to streamline table-side ordering.',
+          highlights: [
+            'Table-specific QR menu browsing with instant cart and order placement.',
+            'Java & MySQL backend tracking order lifecycle from kitchen prep to table delivery.',
+            'Responsive mobile-first diner interface built with vanilla JavaScript.'
+          ],
+          tags: ['Java', 'MySQL', 'JavaScript', 'HTML5/CSS3'],
+          liveUrl: null
+        }
+      };
+
+      const modal = document.getElementById('project-modal');
+      const modalCloseBtn = document.getElementById('modal-close-btn');
+      let lastFocusedEl = null;
+
+      function openProjectModal(projectId) {
+        const data = projectDetails[projectId];
+        if (!data) return;
+        lastFocusedEl = document.activeElement;
+
+        document.getElementById('modal-title').textContent = data.title;
+        document.getElementById('modal-date').textContent = data.date;
+        document.getElementById('modal-desc').textContent = data.desc;
+
+        const highlightsEl = document.getElementById('modal-highlights');
+        highlightsEl.innerHTML = data.highlights.map((item) => `<li>${item}</li>`).join('');
+
+        const tagsEl = document.getElementById('modal-tags');
+        tagsEl.innerHTML = data.tags
+          .map((tag) => `<span class="px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 font-mono text-xs text-slate-200">${tag}</span>`)
+          .join('');
+
+        const actionsEl = document.getElementById('modal-actions');
+        actionsEl.innerHTML = data.liveUrl
+          ? `<a href="${data.liveUrl}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-xs transition">Open Live App &#8599;</a>`
+          : `<button type="button" id="modal-done-btn" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs transition">Close</button>`;
+
+        document.getElementById('modal-done-btn')?.addEventListener('click', closeProjectModal);
+
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        modalCloseBtn.focus();
+      }
+
+      function closeProjectModal() {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        if (lastFocusedEl) lastFocusedEl.focus();
+      }
+
+      document.querySelectorAll('.project-card').forEach((card) => {
+        const id = card.getAttribute('data-project-id');
+        card.addEventListener('click', () => openProjectModal(id));
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openProjectModal(id);
+          }
+        });
+      });
+
+      modalCloseBtn?.addEventListener('click', closeProjectModal);
+      modal?.addEventListener('click', (e) => {
+        if (e.target === modal) closeProjectModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (!modal.classList.contains('hidden')) closeProjectModal();
+          if (!sidebar.classList.contains('-translate-x-full') && window.innerWidth < 768) closeMobileDrawer();
+        }
+      });
+
+      // 5. One-Click Email Copy (iFrame-safe fallback using execCommand)
+      const copyEmailBtn = document.getElementById('copy-email-btn');
+      copyEmailBtn?.addEventListener('click', () => {
+        const emailText = 'swaroopsain59@gmail.com';
+        const tempInput = document.createElement('input');
+        tempInput.value = emailText;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        try {
+          document.execCommand('copy');
+          copyEmailBtn.textContent = 'Copied!';
+          copyEmailBtn.classList.add('text-emerald-400', 'border-emerald-500/50');
+          setTimeout(() => {
+            copyEmailBtn.textContent = 'Copy';
+            copyEmailBtn.classList.remove('text-emerald-400', 'border-emerald-500/50');
+          }, 2000);
+        } catch (err) {
+          copyEmailBtn.textContent = 'Failed';
+        }
+        document.body.removeChild(tempInput);
+      });
+
+      // 6. Contact Form Client-Side Validation
+      const contactForm = document.getElementById('contact-form');
+      contactForm?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const nameInput = document.getElementById('contact-name');
+        const emailInput = document.getElementById('contact-email');
+        const msgInput = document.getElementById('contact-message');
+        const errName = document.getElementById('error-name');
+        const errEmail = document.getElementById('error-email');
+        const errMsg = document.getElementById('error-message');
+        const feedback = document.getElementById('form-feedback');
+
+        let valid = true;
+        errName.classList.add('hidden');
+        errEmail.classList.add('hidden');
+        errMsg.classList.add('hidden');
+        feedback.textContent = '';
+
+        if (nameInput.value.trim().length < 2) {
+          errName.textContent = 'Please enter your name (at least 2 characters).';
+          errName.classList.remove('hidden');
+          valid = false;
+        }
+
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(emailInput.value.trim())) {
+          errEmail.textContent = 'Please enter a valid email address.';
+          errEmail.classList.remove('hidden');
+          valid = false;
+        }
+
+        if (msgInput.value.trim().length < 10) {
+          errMsg.textContent = 'Please enter a message of at least 10 characters.';
+          errMsg.classList.remove('hidden');
+          valid = false;
+        }
+
+        if (valid) {
+          feedback.textContent = 'Message sent! Thanks for reaching out to Swaroop.';
+          contactForm.reset();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
